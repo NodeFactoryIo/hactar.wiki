@@ -47,9 +47,26 @@ Also, Hactar serves as node _monitoring_ service where email is sent in case a m
 Getting started
 ----
 
+You can start using Hactar free of charge with our hosted services [here](http://hactar.nodefactory.io/). Steps for setup:
+
+1. Register on Hactar website
+2. Download [daemon release](https://github.com/NodeFactoryIo/hactar-daemon/releases).
+3. Start Hactar daemon on your server where miner is running
+4. Login in daemon with credentials used on website and leave it running for reports!
+
+In case you want to self host the service, follow the instructions in our repositories:
+ * [hactar-backend](https://github.com/nodefactoryio/hactar-backend/)
+ * [hactar-frontend](https://github.com/nodefactoryio/hactar-frontend)
+ * [hactar-daemon)(https://github.com/nodefactoryio/hactar-daemon)
+
 
 Third party usage
 ----
+
+### CI/CD
+### Email service
+### Error tracking
+
 
 ## Issues
 ----
