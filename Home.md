@@ -57,16 +57,28 @@ You can start using Hactar free of charge with our hosted services [here](http:/
 In case you want to self host the service, follow the instructions in our repositories:
  * [hactar-backend](https://github.com/nodefactoryio/hactar-backend/)
  * [hactar-frontend](https://github.com/nodefactoryio/hactar-frontend)
- * [hactar-daemon)(https://github.com/nodefactoryio/hactar-daemon)
+ * [hactar-daemon](https://github.com/nodefactoryio/hactar-daemon)
 
 
 Third party usage
 ----
 
+List of third party applications that Hactar is using.
+
 ### CI/CD
+
+On backend we use [Circle CI](https://circleci.com) and for daemon application and frontend we use [Github actions](https://github.com/features/actions). On backend it runs tasks such as eslint, tests and building Docker image. For daemon application it is used to make and upload the release asset. 
+
 ### Email service
+
+For sending emails [Sendinblue](https://www.sendinblue.com) service is used.
+
 ### Error tracking
 
+[Sentry](https://sentry.io) is used to track errors that could happen on user end while running daemon application.
 
-## Issues
+
+Issues
 ----
+
+In case you have any issues with Hactar, feel free to join our [Discord](https://discord.gg/jHNvhd7) and ask us in the `#hactar` channel. Alternatively, feel free to open issue on Github in the appropriate repo (backend/frontend/daemon).
