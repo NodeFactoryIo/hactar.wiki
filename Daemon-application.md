@@ -12,3 +12,15 @@ Daemon application for Hactar is used for reporting data related to miner perfor
 
 Overview
 ----
+
+Getting started
+----
+
+Lotus API usage
+----
+
+CI/CD
+----
+
+Issues
+----
