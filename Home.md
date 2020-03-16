@@ -7,14 +7,11 @@ Hactar is a miner analyzer for [Filecoin](https://filecoin.io/) network. Filecoi
 
 ##### Contents  
 
-[Overview](#overview)  
-
-[Getting started](#getting-started)
-
-[CI/CD](#ci-cd)
-
-[Third party apps](#third-party)
-[Issues](#issues)
+* [Overview](#overview)  
+* [Getting started](#getting-started)
+* [CI/CD](#ci-cd)
+* [Third party apps](#third-party)
+* [Issues](#issues)
 
 Overview
 ----
