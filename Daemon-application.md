@@ -15,9 +15,17 @@ Overview
 
 ### Main code structure
 
-#### Dependecies
+Inside root folder of project:
 
-#### Code structure
+`go.mod` - all project dependecies are defined inside. 
+
+`main.go` - main entry point of _hactar-daemon_.
+
+`magefile.go` - 
+
+`???`
+
+#### Package structure
 
 ```
 .
@@ -43,7 +51,7 @@ All test files are positioned in the same directory as a go file (set of functio
 
 Testing itself is done using built in golang package `testing`([package documentation](https://golang.org/pkg/testing/)). Each test is represented with one function with signature `func TestXxx(*testing.T)`.
 
-###### Naming
+##### Naming
 
 Test function names are constructed as follows:
 
@@ -55,6 +63,8 @@ Here is example for naming test functions. It is test for function `InitMainConf
 
 Getting started
 ----
+
+[[/images/hactar-overview.png|ALT TEXT]]
 
 Lotus API usage
 ----
