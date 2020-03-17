@@ -15,9 +15,43 @@ Overview
 
 ### Main code structure
 
-All test files are positioned in the same directory as a go file (set of functions) that is being tested. For example, inside `/internal/config` folder there is `config.go`
+#### Dependecies
 
-[[/images/test-hierarchy.png|ALT TEXT]]
+#### Code structure
+
+```
+.
++-- cmd         // app
++-- internal    // private
++-- mocks       // mocks
++-- pkg         // shared
+.
+```
+
+#### Tests
+
+All test files are positioned in the same directory as a go file (set of functions) that is being tested. For example, inside `/internal/config` folder there is `config.go` and its coresponding test inside `config_test.go`. These are unit test for functions defined in go files.
+
+```
+.
++-- internal
+|   +-- config
+|       +-- config.go
+|       +-- config_test.go
+.
+```
+
+Testing itself is done using built in golang package `testing`([package documentation](https://golang.org/pkg/testing/)). Each test is represented with one function with signature `func TestXxx(*testing.T)`.
+
+###### Naming
+
+Test function names are constructed as follows:
+
+**`Test`** `FunctionNameThatIsTested` _ `additionalTestDescription`
+
+Here is example for naming test functions. It is test for function `InitMainConfig()` inside `config.go` file that checks if default values are set on init.
+
+`TestInitMainConfig_testDefaultValues`
 
 Getting started
 ----
