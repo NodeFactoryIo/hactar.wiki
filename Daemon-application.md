@@ -13,6 +13,12 @@ Daemon application for Hactar is used for reporting data related to miner perfor
 Overview
 ----
 
+### Main code structure
+
+All test files are positioned in the same directory as a go file (set of functions) that is being tested. For example, inside `/internal/config` folder there is `config.go`
+
+[[/images/test-hierarchy|ALT TEXT]]
+
 Getting started
 ----
 
