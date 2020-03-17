@@ -17,7 +17,7 @@ Overview
 
 All test files are positioned in the same directory as a go file (set of functions) that is being tested. For example, inside `/internal/config` folder there is `config.go`
 
-[[/images/test-hierarchy|ALT TEXT]]
+[[/images/test-hierarchy.png|ALT TEXT]]
 
 Getting started
 ----
