@@ -40,6 +40,8 @@ Project configuration is expected as a yaml file. Depending on the ENV environme
 
 For example of configuration and description of all properties see `config-sample.yaml`.
 
+Library [Viper](https://github.com/spf13/viper) is used for loading and managing configuration files.
+
 #### Code structure
 
 As hactar-daemon is cli application it supports multiple commands that can be invoked. The most important one is `start`. It starts monitoring processes trough `LotusClient` and reporting trough `HactarClient`. The basic data flow and components communication is shown in the picture below.
@@ -169,6 +171,8 @@ _If creating new ticker instance it is important to call initialization function
 
 #### Adding new cli command
 
+Package: `cmd/hactar/`
+
 First, we need to create a new instance of `cli.Command` that defines the new command. All commands are initialized inside `commands.go` (_example snip below_)
 
 ```go
@@ -200,8 +204,26 @@ The last step is to register this command inside `main.go`. Just remember to wra
 }
 ```
 
-#### Expanding status object
-`TODO`
+#### Expanding session data
+
+Package: `internal/session/`
+
+As hactar-daemon needs to hold information about the last block that it had checked for reward and security token for hactar backend, an additional file is created on the first run of hactar-daemon. This file is called `status.yaml` and will be created inside `.lotus/hactar` folder in the users `home` directory.
+
+This file is treated as an additional Viper configuration file inside the code ([see documentation](https://github.com/spf13/viper)) but is used as _hactar-daemon_ current state record.
+
+As seen before, inside `session.go` file there is a public interface that defines all methods available for manipulating current session data and private structure that holds implementations of defined methods and current values of variables that define daemon state.
+
+_It is important to note that private structure holds more information than saved inside `status.yaml`. These additional parameters are part of the current state but there is no need for persisting them._
+
+If expanding session data it is important to decide if new information should be persisted. In case it should than expanding is a four-step process:
+
+1) Expand private structure with a new variable that will hold the current state of new information.
+2) Expand public interface with getter and setter for the new variable.
+3) Define configuration key (example: `hactar.token`) that will be used for saving new information and expand `func InitSession` with setting a default value for the chosen key (_if needed_) and adding it to current session creation.
+4) Expand `func SaveSession` with new information.
+
+_If it is not necessary to persist new data than just omit last two step from list above._
 
 #### Mocks
 
