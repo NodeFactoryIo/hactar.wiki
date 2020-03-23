@@ -13,13 +13,13 @@ Daemon application for Hactar is used for reporting data related to miner perfor
 Overview
 ----
 
-### Main code structure
+#### Main code structure
 
 `go.mod` - all project dependencies are defined inside. 
 
 `main.go` - main entry point of _hactar-daemon_. Set up cli commands and initialize _configuration_ and _session_.
 
-`magefile.go` - used as replacement for make file (_build binaries, run linter + test together_). For more details see [magefile documentation](https://magefile.org/)
+`magefile.go` - similar to make files but written in pure go (_build binaries, run linter + test together_, ...) For more details see [magefile documentation](https://magefile.org/)
 
 #### Root package structure
 
@@ -36,19 +36,21 @@ More about this project structure and reasoning behind it can be found [here](ht
 
 #### Configuration
 
-Project configuration is expected as a yaml file. Depending on the ENV environment variable, the expected configuration file name is: `config-ENV.yaml`. For example, if the program is started with: `ENV=test hactar-daemon start` than expected configuration file name is `config-test.yaml`
+Project configuration is expected as a yaml file. Depending on the ENV environment variable, the expected configuration file name is: `config-ENV.yaml`. For example, if the program is started with: `ENV=test hactar-daemon start` than expected configuration file name is `config-test.yaml`.
+
+For example of configuration and description of all properties see `config-sample.yaml`.
 
 #### Code structure
 
-As hactar-daemon is cli application it supports multiple commands that can be invoked. The most important one is `start`. It starts monitoring processes trough `LotusClient` and reporting trough `HactarClient`. The basic flow and components communication is shown in the picture below.
+As hactar-daemon is cli application it supports multiple commands that can be invoked. The most important one is `start`. It starts monitoring processes trough `LotusClient` and reporting trough `HactarClient`. The basic data flow and components communication is shown in the picture below.
 
 [[/images/hactar-overview.png|ALT TEXT]]
 
-The entry point of the whole application is `main.go` file. Here **configuration is loaded from file** (or set to default values), **session object is loaded from file** (`TODO`see for mode details) and **cli setup is done**.
+The entry point of the whole application is `main.go` file. Here **configuration is loaded from file** (or set to default values), **session object is loaded from file** and **cli setup is done**.
 
 Implementations of specific cli commands are found inside `cmd/hactar` package. These commands are implemented using an external library for building command-line interfaces ([lib documentation](github.com/mkideal/cli)).
 
-Start commands creates multiple tickers ([time.Ticker](https://golang.org/pkg/time/#Ticker)) that invoke stat collecting functions on set intervals. Additionally, instances of `HactarClient` and `LotusClient` are created here and passed to ticker initialization functions (see code snip below).
+Start command creates multiple tickers ([time.Ticker](https://golang.org/pkg/time/#Ticker)) that invoke stat collecting functions on set intervals. Additionally, instances of `HactarClient` and `LotusClient` are created here and passed to ticker initialization functions (_see code snip below_).
 
 ``` go
 stats.StartMonitoringStats(hactarClient, lotusClient)
@@ -62,13 +64,11 @@ Inside `stats` package there are multiple groups of stat collecting functions. F
 Getting started
 ----
 
-#### Running application
-
 #### Expanding lotus client
 
 Package: `internal/lotus/`
 
-Client definition, initialization and helper functions are defined inside `lotus.go`. The client is defined as a structure that holds private instances of `jsonrpc2client. Client` for **Miner lotus api** and **Node lotus api** and public instances of multiple services.
+Client definition, initialization and helper functions are defined inside `lotus.go`. The client is defined as a structure that holds private instances of `jsonrpc2client.Client` for **Miner lotus api** and **Node lotus api** and public instances of multiple services.
 
 ```go
 type Client struct {
@@ -108,9 +108,10 @@ func (ss *sectorService) GetSectorSize(miner string) (string, error) {
 
     return util.String(response.Result), nil
 }
+...
 ```
 
-It is important to mention that interface is used to define service inside `Client` structure (_see Client definition two snips before_) and structure, with implemented functions, is used when initializing service as shown in snip below.
+It is important to mention that interface is used to define service inside `Client` structure (_see Client definition [two snips before](#expanding-lotus-client)_) and structure, with implemented functions, is used when initializing service as shown in snip below.
 
 ```go
 func NewClient(lClient jsonrpc2client.Client, mClient jsonrpc2client.Client) (*Client, error) {
@@ -162,7 +163,7 @@ Package: `internal/stats/`
 
 As described in [Code structure](#code-structure), stat gathering functions are grouped around instances of `time.Ticker`(or even more precisely, around a frequency of sending reports). Example of grouping multiple reports around the same ticker can be found in `stats.go` which is the main aggregation of reports (_general stats_).
 
-Additional stat reports can be added in two different ways (I will be referencing example `balance.go` described in the last paragraph of [Code structure](#code-structure)). The first one is adding a report inside the existing ticker execution function (_example:_ extending `func SubmitNewBalanceReport`). The second one is creating a new ticker instance for stat report (_example:_ creating new file `new_stat.go` and implementing two functions as described before).
+Additional stat reports can be added in two different ways. I will be referencing example `balance.go` described in the last paragraph of [Code structure](#code-structure). The first one is adding a report inside the existing ticker execution function (_example:_ extending `func SubmitNewBalanceReport`). The second one is creating a new ticker instance for stat report (_example:_ creating new file `new_stat.go` and implementing two functions as described before).
 
 _If creating new ticker instance it is important to call initialization function inside **start** cli command implementation (`cmd/hactar/start.go`)`._
 
@@ -200,6 +201,7 @@ The last step is to register this command inside `main.go`. Just remember to wra
 ```
 
 #### Expanding status object
+`TODO`
 
 #### Mocks
 
