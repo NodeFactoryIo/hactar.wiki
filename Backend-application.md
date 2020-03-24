@@ -1,0 +1,1 @@
+Backend API documentation of Hactar can be found on URL.
