@@ -4,10 +4,22 @@ Daemon application for Hactar is used for reporting data related to miner perfor
 
 ##### Contents  
 
-[Overview](#overview)  
-[Getting started](#getting-started)
-[CI/CD](#ci-cd)
-[Issues](#issues)
+* [Overview](#overview)  
+  * [Main code structure](main-code-structure)
+  * [Root package structure](root-package-structure)
+  * [Configuration]
+  * [Code structure]
+* [Getting started](#getting-started)
+  * [Expanding lotus client](#expanding-lotus-client)
+  * [Expanding hactar client](#expanding-hactar-client)
+  * [Expanding stats monitoring](#expanding-stats-monitoring)
+  * [Adding new cli command](#adding-new-cli-command)
+  * [Expanding session data](#expanding-session-data)
+  * [Mocks](#mocks)
+  * [Tests](#tests)
+  * [Naming](#naming)
+* [CI/CD](#cicd)
+* [Issues](#issues)
 
 Overview
 ----
