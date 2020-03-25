@@ -262,7 +262,14 @@ Here is an example of naming test functions. It is test for function `InitMainCo
 
 CI/CD
 ----
-`TODO`
+
+Hactar daemon project is using [Github actions](https://github.com/features/actions) for automated workflow of running tests and creating a new release.
+
+Repository contains [running tests config](https://github.com/NodeFactoryIo/hactar-daemon/blob/master/.github/workflows/test.yml) and [release config](https://github.com/NodeFactoryIo/hactar-daemon/blob/master/.github/workflows/release.yml).
+
+Running tests will only run Go tests while release workflow will build the Go app, create released for supported distributions and upload those assets to releases. Release is triggered with tag that matches `v*`, i.e. v1.0, v20.15.10.
 
 Issues
 ----
+
+In case you have any issues with Hactar daemon app, feel free to join our [Discord](https://discord.gg/jHNvhd7) and ask us in the `#hactar` channel. Alternatively, feel free to open issue in the [Github repository](https://github.com/NodeFactoryIo/hactar-daemon/issues).
