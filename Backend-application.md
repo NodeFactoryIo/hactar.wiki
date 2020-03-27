@@ -1,1 +1,1 @@
-Backend API documentation of Hactar can be found on [URL](https://docs.hactar.app/).
+Backend API documentation of Hactar can be found on [https://docs.hactar.app](https://docs.hactar.app/).
