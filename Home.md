@@ -68,6 +68,8 @@ List of third party applications that Hactar is using.
 
 On backend we use [Circle CI](https://circleci.com) and for daemon application and frontend we use [Github actions](https://github.com/features/actions). On backend it runs tasks such as eslint, tests and building Docker image. For daemon application it is used to make and upload the release asset. 
 
+Hactar landing page is deployed to IPFS. Frontend to Netlify and backend to our Kubernetes cluster.
+
 ### Email service
 
 For sending emails [Sendinblue](https://www.sendinblue.com) service is used.
